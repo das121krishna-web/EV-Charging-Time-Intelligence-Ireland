@@ -1,3 +1,6 @@
+# AI assistance: Helped with writing and structuring the code.
+# Purpose: Prepares time-based features and future occupancy targets.
+# My work: Loading the CSV dataset and checking its rows, columns and records.
 
 import pandas as pd
 

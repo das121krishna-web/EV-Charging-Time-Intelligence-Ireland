@@ -1,3 +1,6 @@
+# AI assistance: Helped with writing and structuring the code.
+# Purpose: Imports cleaned EV charging data into the Supabase database.
+# My work: CSV loading and counting the records before database import.
 
 import os
 import pandas as pd

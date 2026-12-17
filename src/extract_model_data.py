@@ -1,3 +1,7 @@
+# AI assistance: Helped with writing and structuring the code.
+# Purpose: Extracts hourly occupancy data from Supabase and prepares a CSV dataset.
+# My work: Dataset validation, including missing-value and duplicate checks.
+
 import os
 import pandas as pd
 import psycopg
