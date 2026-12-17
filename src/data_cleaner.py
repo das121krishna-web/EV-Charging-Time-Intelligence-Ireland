@@ -6,8 +6,8 @@ input_file = "data/availability_observations_v2.csv"
 output_file = "data/cleaned_availability_observations_v2.csv"
 
 df = pd.read_csv(input_file)
-
-print("Original records:", len(df))
+original_records = len(df)
+print("Original records:", original_records)
 
 # 2. Remove exact duplicate records
 df = df.drop_duplicates()
@@ -79,6 +79,6 @@ df.to_csv(output_file, index=False)
 
 print("Cleaning completed successfully!")
 print("Cleaned records:", len(df))
-print("Removed records:", 90 - len(df))
+print("Removed records:", original_records - len(df))
 print("Cleaned file saved:", output_file)
 print("Missing values:", df.isnull().sum().sum())
