@@ -29,7 +29,10 @@ total_chargers = available_chargers + occupied_chargers
 
 # Calculation for occupancy percentage
 
-occupancy = (occupied_chargers / total_chargers) * 100
+occupancy = (
+    (occupied_chargers / total_chargers) * 100
+    if total_chargers > 0 else 0
+)
 print("Total Chargers:", total_chargers)
 print("Occupancy:", occupancy,)
 

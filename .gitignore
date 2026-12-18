@@ -1,7 +1,15 @@
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 *.env
+
+# Python cache and virtual environment
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+
+# Dataset files
 data/*.csv
 !data/availability_observations_v2.csv
 !data/cleaned_availability_observations_v2.csv

@@ -1,0 +1,5 @@
+pandas
+requests
+psycopg[binary]
+SQLAlchemy
+python-dotenv

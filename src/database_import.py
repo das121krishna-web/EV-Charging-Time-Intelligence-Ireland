@@ -5,6 +5,9 @@
 import os
 import pandas as pd
 import psycopg
+from dotenv import load_dotenv
+
+load_dotenv()
 
 CSV_FILE = "data/cleaned_availability_observations_v2.csv"
 

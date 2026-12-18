@@ -9,7 +9,9 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 from datetime import datetime, timezone
+from dotenv import load_dotenv
 
+load_dotenv()
 
 class ApiResponse:
     def __init__(self, status_code, body):

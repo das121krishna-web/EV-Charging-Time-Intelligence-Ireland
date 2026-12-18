@@ -1,0 +1,37 @@
+
+-- EV Charging Time Intelligence Project
+-- Database schema for Supabase PostgreSQL
+
+CREATE TABLE IF NOT EXISTS public.stations (
+    station_id TEXT PRIMARY KEY,
+    station_name TEXT
+);
+
+CREATE TABLE IF NOT EXISTS public.availability_observations (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    station_id TEXT NOT NULL,
+    collected_at TIMESTAMPTZ NOT NULL,
+    available INTEGER,
+    occupied INTEGER,
+    reserved INTEGER,
+    out_of_service INTEGER,
+    unknown INTEGER,
+    total_chargers INTEGER,
+    occupancy_percentage NUMERIC(5,2),
+
+    CONSTRAINT fk_station
+        FOREIGN KEY (station_id)
+        REFERENCES public.stations(station_id),
+
+    CONSTRAINT unique_station_observation
+        UNIQUE (station_id, collected_at)
+);
+
+-- Indexes for faster queries
+CREATE INDEX IF NOT EXISTS idx_observations_station
+ON public.availability_observations(station_id);
+
+CREATE INDEX IF NOT EXISTS idx_observations_collected_at
+ON public.availability_observations(collected_at);
+ source /workspaces/EV-Charging-Time-Intelligence-Ireland/.venv/bin/activate
+

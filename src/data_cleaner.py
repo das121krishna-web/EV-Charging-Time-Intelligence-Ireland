@@ -4,6 +4,8 @@
 
 import pandas as pd
 
+
+    
 # 1. Load the new raw observations
 input_file = "data/availability_observations_v2.csv"
 output_file = "data/cleaned_availability_observations_v2.csv"

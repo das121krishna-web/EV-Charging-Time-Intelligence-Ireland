@@ -1,11 +1,16 @@
 # AI assistance: Helped with writing and structuring the code.
 # Purpose: Analyses charging occupancy by hour and identifies the busiest observed hour.
-# My work: Converting UTC timestamps to Dublin time and extracting the hour.
 
 import pandas as pd
 from sqlalchemy import create_engine
 import os
 from dotenv import load_dotenv
+
+if __name__ == "__main__":
+    def analyse_busiest_hour():
+        ...
+
+    analyse_busiest_hour()
 
 # Load environment variables
 load_dotenv()

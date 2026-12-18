@@ -1,10 +1,14 @@
 # AI assistance: Helped with writing and structuring the code.
-# Purpose: Extracts hourly occupancy data from Supabase and prepares a CSV dataset.
-# My work: Dataset validation, including missing-value and duplicate checks.
+# Purpose: Extracts hourly EV charging occupancy data from Supabase and performs data validation and time-based analysis.
+# My work: Reviewed and tested data quality checks, including missing values, duplicate timestamps and collection time gaps.
+
 
 import os
 import pandas as pd
 import psycopg
+from dotenv import load_dotenv
+
+load_dotenv()
 
 database_url = os.getenv("SUPABASE_DB_URL")
 
@@ -120,36 +124,4 @@ print(
 )
 
 
-df["hours_until_next"] = (
-    df["collection_time"].shift(-1) - df["collection_time"]
-).dt.total_seconds() / 3600
-
-
-df["near_five_hour_target"] = df["hours_until_next"].between(3, 7)
-
-print("\n--- FIVE-HOUR FORECAST FEASIBILITY ---")
-print(df[["collection_time", "hours_until_next",
-          "near_five_hour_target"]].to_string(index=False))
-
-print(
-    "\nPotential five-hour target pairs:",
-    df["near_five_hour_target"].sum()
-)
-
-
 df = df.sort_values("collection_time").reset_index(drop=True)
-
-
-df["hours_until_next"] = (
-    df["collection_time"].shift(-1) - df["collection_time"]
-).dt.total_seconds() / 3600
-
-
-print(df[["collection_time", "hours_until_next"]])
-
-
-valid_pairs = df[
-    df["hours_until_next"].between(4, 6)
-]
-
-print("\nObservations with a 4–6 hour gap:", len(valid_pairs))

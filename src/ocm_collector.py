@@ -8,6 +8,11 @@ import os
 import csv
 import requests
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
 ocm_api_key = os.getenv("OCM_API_KEY")
 
 if not ocm_api_key:
