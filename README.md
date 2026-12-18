@@ -386,21 +386,26 @@ This work provides the foundation for developing five-hour occupancy prediction 
 
 ## **17. Project Links**
 
-Absolutely. Add this section to your GitHub README.md. I've also updated your README file with these official API links.
-API Documentation and Resources
-1. OpenChargeMap API
-- Official website: https://openchargemap.org/
-- API documentation: https://openchargemap.io/develop/api
-- API base URL: https://api.openchargemap.io/v3
-- API key registration: https://openchargemap.org/profile
-2. TomTom API
-- Developer portal: https://developer.tomtom.com/
-- EV Charging Stations Availability API: https://docs.tomtom.com/ev-charging-stations-availability-api/documentation/ev-charging-stations-availability-api/ev-charging-stations-availability
-- EV Search API documentation: https://docs.tomtom.com/ev-search-api/documentation/product-information/introduction
-- API key management: https://developer.tomtom.com/user/me/apps
-3. Supabase
-- Official website: https://supabase.com/
-- Project dashboard: https://supabase.com/dashboard/project/ghrbzjasehvhhpyifzpi
-- PostgreSQL connection documentation: https://supabase.com/docs/guides/database/connecting-to-postgres
-- Project URL: https://ghrbzjasehvhhpyifzpi.supabase.co
-These are the official documentation and service links.
+## Project Resources
+
+### ChatGPT Project Documentation
+
+1. `https://chatgpt.com/share/6b253690-507c-83ed-8fb7-6cf748a2d672`
+
+2. `https://chatgpt.com/c/6afb3568-a874-83ed-b968-0ca61ac46491`
+
+### Supabase Database
+
+3. `https://ghrbzjasehvhhpyifzpi.supabase.co`
+
+### API Documentation
+
+4. `https://openchargemap.io/develop/api`
+
+5. `https://developer.tomtom.com/`
+
+6. `https://docs.tomtom.com/ev-charging-stations-availability-api/documentation/ev-charging-stations-availability-api/ev-charging-stations-availability`
+
+### GitHub Repository
+
+7. `https://github.com/das121krishna-web/EV-Charging-Time-Intelligence-Ireland`
