@@ -1,6 +1,7 @@
-# Purpose: Identifies the busiest observed charging hour.
-# My Work: Reviewed hourly results and occupancy patterns.
-# AI Assistance: Supported time conversion and data aggregation.
+
+#Purpose: Analyses charging activity to identify the busiest hour.
+#My Work: Worked on hourly data analysis and result interpretation.
+#AI Assistance: Helped with analysis logic and code development.
 
 
 import pandas as pd

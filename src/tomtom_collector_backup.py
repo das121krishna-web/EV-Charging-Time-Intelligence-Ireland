@@ -1,6 +1,7 @@
-# Purpose: Retrieves EV charger availability from TomTom.
-# My Work: Configured the API and checked returned data.
-# AI Assistance: Helped develop API requests and troubleshoot.
+#Purpose: Retrieves EV charging station data using TomTom API.
+#My Work: Configured API credentials and tested data retrieval.
+#AI Assistance: Helped with API integration and response handling.
+
 
 import os
 import csv

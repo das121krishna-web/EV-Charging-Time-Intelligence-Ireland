@@ -1,6 +1,7 @@
-# Purpose: Collects EV station details from OpenChargeMap.
-# My Work: Registered the API and tested data collection.
-# AI Assistance: Supported API integration and error fixing.
+#Purpose: Fetches EV station data using the OpenChargeMap API.
+#My Work: Configured the API and checked the collected data.
+# AI Assistance: Helped with API requests and error fixing.
+
 
 
 import os

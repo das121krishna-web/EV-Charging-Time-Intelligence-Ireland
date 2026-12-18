@@ -1,5 +1,6 @@
-# AI assistance: Helped with writing and structuring the data-cleaning code.
-# Purpose: Cleans the collected EV charging data and checks for missing values.
+#Purpose: Cleans and prepares charging station observation data.
+#My Work: Worked on data checking and preprocessing.
+#AI Assistance: Helped with data cleaning logic and debugging.
 
 import pandas as pd
 
