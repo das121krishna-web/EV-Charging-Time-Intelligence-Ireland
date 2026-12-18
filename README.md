@@ -15,6 +15,25 @@ The project collects public charging-station information and availability data, 
 
 The current implementation focuses on data collection, cleaning, database storage and historical analysis. Predictive modelling is planned for the next development stage.
 
+## Data Workflow
+
+The project follows a five-stage data pipeline:
+
+1. **Data Collection:** OpenChargeMap collects charging station details, while TomTom retrieves charging availability information.
+
+2. **Data Storage:** Raw station information and timestamped availability observations are saved as CSV files.
+
+3. **Data Cleaning:** Python and Pandas clean the data, check missing values and duplicates, and calculate occupancy percentage.
+
+4. **Database Integration:** Cleaned station and availability records are imported into Supabase PostgreSQL.
+
+5. **Data Analysis:** Historical occupancy is grouped by Dublin local hour to identify the busiest charging hour.
+
+### Future Development
+Historical observations will be used to develop a machine learning model that predicts charging station occupancy for the next five hours.
+
+
+
 ## **2. Data Sources**
 
 ### **OpenChargeMap (OCM) API**
