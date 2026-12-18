@@ -308,11 +308,9 @@ My involvement in the project includes:
 - Managing API keys and environment variables.
 - Running and monitoring automated collection workflows.
 - Testing the Supabase database connection.
-- Executing and reviewing Python data collection and cleaning scripts.
-- Checking CSV files, dataset structure and missing values.
+- Checking CSV files, dataset structure and missing values.(With AI Intergation)
 - Reviewing Dublin time-zone conversion and occupancy calculations.
 - Verifying hourly aggregation and generated outputs.
-- Practising Python and Pandas operations.
 - Reviewing individual code sections to understand their purpose.
 
 The Python files also contain annotations describing each script's purpose and identifying AI assistance and the sections reviewed or worked on.
