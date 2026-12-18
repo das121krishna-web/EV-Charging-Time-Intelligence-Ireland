@@ -1,5 +1,7 @@
-# AI assistance: Helped with writing and structuring the code.
-# Purpose: Analyses charging occupancy by hour and identifies the busiest observed hour.
+# Purpose: Identifies the busiest observed charging hour.
+# My Work: Reviewed hourly results and occupancy patterns.
+# AI Assistance: Supported time conversion and data aggregation.
+
 
 import pandas as pd
 from sqlalchemy import create_engine

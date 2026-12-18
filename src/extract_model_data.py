@@ -1,7 +1,6 @@
-# AI assistance: Helped with writing and structuring the code.
-# Purpose: Extracts hourly EV charging occupancy data from Supabase and performs data validation and time-based analysis.
-# My work: Reviewed and tested data quality checks, including missing values, duplicate timestamps and collection time gaps.
-
+# Purpose: Prepares historical data for machine learning.
+# My Work: Reviewed dataset structure and selected features.
+# AI Assistance: Helped with feature preparation and code suggestions.
 
 import os
 import pandas as pd

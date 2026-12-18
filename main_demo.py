@@ -1,4 +1,8 @@
- calculated total chargers and occupancy percentage.
+# Purpose: Controls the complete EV data pipeline.
+# My Work: Managed pipeline execution and tested the workflow.
+# AI Assistance: Helped with code structure and debugging.
+
+calculated total chargers and occupancy percentage.
 
 
 print("EV Charging Time Intelligence System")

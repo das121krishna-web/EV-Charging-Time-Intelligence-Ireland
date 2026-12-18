@@ -1,6 +1,6 @@
-# AI assistance: Helped with writing and structuring the code.
-# Purpose: Prepares time-based features and future occupancy targets.
-# My work: Loading the CSV dataset and checking its rows, columns and records.
+# Purpose: Intended to predict occupancy for the next five hours.
+# My Work: Reviewed the proposed modelling approach.
+# AI Assistance: Supported model development and explanations.
 
 import pandas as pd
 

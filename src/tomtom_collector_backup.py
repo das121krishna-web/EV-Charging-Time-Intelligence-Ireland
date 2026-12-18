@@ -1,6 +1,6 @@
-# AI assistance: Helped with writing and structuring the code.
-# Purpose: Collects EV charging station and live availability data from TomTom.
-# My work: CSV file creation and saving collected observations (Section 10).
+# Purpose: Retrieves EV charger availability from TomTom.
+# My Work: Configured the API and checked returned data.
+# AI Assistance: Helped develop API requests and troubleshoot.
 
 import os
 import csv

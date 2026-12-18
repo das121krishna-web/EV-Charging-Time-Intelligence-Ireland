@@ -1,6 +1,6 @@
-# AI assistance: Helped with writing and structuring the code.
-# Purpose: Imports cleaned EV charging data into the Supabase database.
-# My work: CSV loading and counting the records before database import.
+# AI assist# Purpose: Cleans and prepares charging station observations.
+# My Work: Checked CSV files and reviewed data quality.
+# AI Assistance: Supported Pandas operations and calculations.
 
 import os
 import pandas as pd
