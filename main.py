@@ -1,38 +1,18 @@
-# My work: Created station variables, displayed station information
-# and calculated total chargers and occupancy percentage.
+import subprocess
+import sys
 
+scripts = [
+    "src/ocm_collector.py",
+    "src/tomtom_collector.py",
+    "src/data_cleaner.py",
+    "src/database_import.py",
+    "src/busiest_hour.py"
+]
 
-print("EV Charging Time Intelligence System")
-print("Project: Ireland")
-print("Development environment: GitHub Codespaces")
-print("Python is working successfully!")
-#station_information variables
-station_name = "Dublin Central"
-station_id = 205
-charging_power = 22.5
-available_chargers = 5
-occupied_chargers = 3
+print("EV CHARGING TIME INTELLIGENCE PIPELINE")
 
-# Display station information
+for script in scripts:
+    print(f"\nRunning {script}")
+    subprocess.run([sys.executable, script], check=True)
 
-print("\n--- EV Station Information ---")
-
-print("Station Name:", station_name)
-print("Station ID:", station_id)
-print("Charging Power:", charging_power, "kW")
-print("Available Chargers:", available_chargers)
-print("Occupied Chargers:", occupied_chargers)
-
-# Calculation for total chargers
-
-total_chargers = available_chargers + occupied_chargers
-
-# Calculation for occupancy percentage
-
-occupancy = (
-    (occupied_chargers / total_chargers) * 100
-    if total_chargers > 0 else 0
-)
-print("Total Chargers:", total_chargers)
-print("Occupancy:", occupancy,)
-
+print("\nPIPELINE COMPLETED SUCCESSFULLY")
