@@ -392,7 +392,7 @@ This work provides the foundation for developing five-hour occupancy prediction 
 
 1. `https://chatgpt.com/share/6b253690-507c-83ed-8fb7-6cf748a2d672`
 
-2. `https://chatgpt.com/c/6afb3568-a874-83ed-b968-0ca61ac46491`
+2. https://chatgpt.com/share/6b25474b-70c8-83ed-86af-7775d532a5c4
 
 ### Supabase Database
 
