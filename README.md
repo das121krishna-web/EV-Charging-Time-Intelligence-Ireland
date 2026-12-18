@@ -1,48 +1,45 @@
 
-# EV Charging Time Intelligence System – Dublin, Ireland
+# EV Charging Time Intelligence – Dublin, Ireland
 
 ## 1. Project Overview
 
-The EV Charging Time Intelligence System is a data analysis project focused on electric vehicle (EV) charging stations in Dublin, Ireland.
+EV Charging Time Intelligence is a Python-based data engineering and analysis project focused on electric vehicle (EV) charging stations in Dublin, Ireland.
 
-The project aims to collect charging station information and availability data, process the collected information and analyse charging occupancy patterns.
+The project collects public charging station information and availability data, processes the observations, stores them in a database and analyses charging occupancy.
 
-The two main project objectives are:
+### Core Objectives
 
-1. Predict charging station occupancy for the next five hours.
-2. Identify the busiest hour of the day.
+1. **Five-hour occupancy prediction:** Predict EV charging station occupancy for the next five hours.
+2. **Busiest-hour identification:** Identify the busiest hour of the day using historical occupancy observations.
 
-The current development stage focuses on data collection, cleaning, preprocessing and transformation. Machine learning development is planned for the next stage.
+The current implementation focuses on data collection, cleaning, database storage and historical analysis. Predictive modelling is planned for the next development stage.
 
 ---
 
 ## 2. Data Sources
 
-### OpenChargeMap (OCM)
+### OpenChargeMap (OCM) API
 
-OpenChargeMap is used to collect charging station information, including:
+Used to collect public EV charging station information, including:
 
 - Station name and ID
-- Address and location
-- Latitude and longitude
-- Connector types
+- Location and coordinates
+- Connector information
 - Charging power
-- Operational connector information
 
 ### TomTom API
 
-TomTom is used to collect charging station search results and availability information, including:
+Used to retrieve EV charging station information and availability data, including:
 
-- Station identification
+- EV charging station search results
 - Available chargers
 - Occupied chargers
 - Reserved chargers
 - Out-of-service chargers
-- Unknown charger status
-- Total chargers
-- Occupancy percentage
+- Total charger capacity
+- Availability observations
 
-Both sources are currently collected separately. Matching and combining their records is still pending.
+**Note:** Both sources are currently collected separately. Record-level matching and combining of OCM and TomTom station data still require validation.
 
 ---
 
@@ -52,275 +49,319 @@ Both sources are currently collected separately. Matching and combining their re
 |---|---|
 | Python | Data collection and processing |
 | Pandas | Data cleaning and analysis |
-| PostgreSQL | Database management |
+| Requests | API integration |
+| PostgreSQL | Relational database |
 | Supabase | Hosted database |
 | OpenChargeMap API | Station information |
 | TomTom API | Charging availability |
 | GitHub | Version control |
-| GitHub Actions | Automated data collection |
+| GitHub Actions | Automated collection workflows |
 | GitHub Codespaces | Development environment |
 
 ---
 
 ## 4. Project Structure
 
-    EV-Charging-Time-Intelligence-Ireland/
-    |
-    |-- data/
-    |   |-- station_information.csv
-    |   |-- availability_observations.csv
-    |   |-- availability_observations_v2.csv
-    |   |-- cleaned_availability_observations.csv
-    |   |-- cleaned_availability_observations_v2.csv
-    |   |-- hourly_average_occupancy.csv
-    |   |-- model_training_data.csv
-    |
-    |-- src/
-    |   |-- ocm_collector.py
-    |   |-- tomtom_collector.py
-    |   |-- data_cleaner.py
-    |   |-- database_import.py
-    |   |-- busiest_hour.py
-    |   |-- extract_model_data.py
-    |   |-- forecast_model.py
-    |
-    |-- .github/
-    |   |-- workflows/
-    |
-    |-- README.md
+```text
+EV-Charging-Time-Intelligence-Ireland/
+│
+├── .github/
+│   └── workflows/
+│
+├── data/
+│   ├── station_information.csv
+│   ├── availability_observations_v2.csv
+│   ├── cleaned_availability_observations_v2.csv
+│   └── hourly_average_occupancy.csv
+│
+├── database/
+│   └── schema.sql
+│
+├── src/
+│   ├── ocm_collector.py
+│   ├── tomtom_collector.py
+│   ├── data_cleaner.py
+│   ├── database_import.py
+│   ├── busiest_hour.py
+│   ├── extract_model_data.py
+│   └── forecast_model.py
+│
+├── main.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
 
 ---
 
 ## 5. Data Collection
 
-Two Python scripts are used to collect information from the external APIs.
+The project uses two Python collectors to retrieve information from external APIs.
 
-### OpenChargeMap Collection
-
-The `ocm_collector.py` script:
+### OpenChargeMap Collector
 
 - Connects to the OpenChargeMap API.
-- Retrieves EV charging station information.
-- Extracts station and connector details.
-- Saves the collected information into `station_information.csv`.
+- Retrieves public charging station information.
+- Saves the collected records to `data/station_information.csv`.
 
-### TomTom Collection
+### TomTom Collector
 
-The `tomtom_collector.py` script:
+- Searches for EV charging stations around Dublin.
+- Retrieves availability references.
+- Requests charger availability information.
+- Saves time-stamped observations to `data/availability_observations_v2.csv`.
 
-- Connects to the TomTom Search API.
-- Retrieves charging station search results.
-- Checks charging availability references.
-- Retrieves live charging availability.
-- Calculates available and occupied charger counts.
-- Calculates occupancy percentage.
-- Saves observations into `availability_observations_v2.csv`.
-
-GitHub Actions workflows have been configured to automate the collection process. Both collection workflows have been executed successfully.
+GitHub Actions workflow files are also configured to support automated collection.
 
 ---
 
-## 6. Database Integration
+## 6. Data Cleaning and Processing
 
-Supabase PostgreSQL is used to store and retrieve charging availability observations.
+The `data_cleaner.py` script uses Pandas to prepare the collected availability observations.
+
+The process includes:
+
+- Reading the raw CSV file.
+- Checking missing and invalid values.
+- Identifying duplicate records.
+- Preparing consistent data fields.
+- Calculating occupancy percentage.
+- Exporting the cleaned dataset.
+
+The cleaned output is:
+
+`data/cleaned_availability_observations_v2.csv`
+
+### Occupancy Calculation
+
+The occupancy percentage is calculated using:
+
+```python
+occupancy_percentage = (
+    occupied / total_chargers
+) * 100
+```
+
+A valid, non-zero total charger count is required for this calculation.
+
+---
+
+## 7. Database Integration
+
+Supabase PostgreSQL is used to store station information and availability observations.
+
+Two main database tables are used.
+
+### Stations Table
+
+| Column | Description |
+|---|---|
+| station_id | Primary key |
+| station_name | Charging station name |
+| operator | Station operator |
+| county | County |
+| latitude | Geographic latitude |
+| longitude | Geographic longitude |
+| data_source | Source of station information |
+
+### Availability Observations Table
+
+| Column | Description |
+|---|---|
+| id | Generated primary key |
+| station_id | Station reference |
+| collected_at | Observation timestamp |
+| available | Available chargers |
+| occupied | Occupied chargers |
+| reserved | Reserved chargers |
+| out_of_service | Chargers out of service |
+| unknown | Unknown charger status |
+| total_chargers | Total charger capacity |
+| occupancy_percentage | Calculated occupancy |
 
 The `database_import.py` script:
 
 - Reads the cleaned CSV file.
-- Identifies unique charging stations.
-- Inserts station information into the database.
-- Imports charging availability observations.
-- Checks existing records to avoid duplicate observations.
-
-The database connection and data retrieval process have been tested successfully.
+- Imports station records.
+- Inserts availability observations.
+- Checks existing station and timestamp combinations to prevent duplicate imports.
 
 ---
 
-## 7. Data Cleaning and Preprocessing
+## 8. Time-Based Data Transformation
 
-The project uses Pandas to prepare the collected data.
+The `busiest_hour.py` script performs historical occupancy analysis.
 
-The cleaning and validation process includes:
+The main steps are:
 
-- Reading CSV files.
-- Checking missing values.
-- Checking dataset structure.
-- Validating records.
-- Preparing data for further analysis.
+1. Convert UTC timestamps into Dublin local time using `Europe/Dublin`.
+2. Extract the local hour from each timestamp.
+3. Group observations by hour.
+4. Calculate average occupancy.
+5. Identify the hour with the highest observed average.
+6. Export the results to `data/hourly_average_occupancy.csv`.
 
-The cleaned availability dataset was verified with the following results:
+---
 
-| Description | Result |
+## 9. Latest Implementation Results
+
+The following results were obtained during the latest successful pipeline execution.
+
+| Process | Result |
 |---|---:|
-| Records | 3,555 |
-| Columns | 10 |
-| Missing values | 0 |
+| OCM station records retrieved | 100 |
+| TomTom search results | 100 |
+| Successful availability responses | 92 |
+| Failed availability responses | 0 |
+| Cleaned observations analysed | 3,831 |
+| New database observations inserted | 92 |
+| Pipeline stages completed | 5 |
+
+### Busiest-Hour Finding
+
+- **Busiest observed hour:** 13:00
+- **Average occupancy:** 26.9%
+- **Days observed at this hour:** 1
+
+This is an initial finding based on the available observations. More historical data is required to establish a recurring daily pattern.
 
 ---
 
-## 8. Data Transformations
+## 10. Running the Project
 
-The following transformations have been implemented or prepared:
+### Step 1: Clone the Repository
 
-### 8.1 Timestamp Conversion
+```bash
+git clone https://github.com/das121krishna-web/EV-Charging-Time-Intelligence-Ireland.git
+```
 
-UTC timestamps are converted into Dublin local time using the `Europe/Dublin` timezone.
+### Step 2: Open the Project Directory
 
-### 8.2 Time Extraction
+```bash
+cd EV-Charging-Time-Intelligence-Ireland
+```
 
-Date and hour information are extracted from collection timestamps.
+### Step 3: Create a Virtual Environment
 
-### 8.3 Occupancy Calculation
+```bash
+python -m venv .venv
+```
 
-Occupancy percentage is calculated using the number of occupied chargers and total chargers.
+Activate the environment:
 
-### 8.4 Hourly Aggregation
+```bash
+source .venv/bin/activate
+```
 
-Observations are grouped by date and hour to calculate hourly occupancy.
+### Step 4: Install Dependencies
 
-### 8.5 Average Occupancy
+```bash
+pip install -r requirements.txt
+```
 
-Average occupancy is calculated across the observed collection batches for each hour.
+### Step 5: Configure Environment Variables
 
-### 8.6 Busiest Hour Identification
+Create a `.env` file containing the API credentials and database connection details required by the Python scripts.
 
-The hour with the highest observed average occupancy is identified.
+Do not upload `.env` or expose API keys in the GitHub repository.
 
-### 8.7 CSV Export
+### Step 6: Run the Complete Pipeline
 
-The transformed hourly results are saved into:
+```bash
+python main.py
+```
 
-`data/hourly_average_occupancy.csv`
+The main script executes the following stages:
 
-The average occupancy values are rounded to two decimal places.
+1. OpenChargeMap collection
+2. TomTom collection
+3. Data cleaning
+4. Supabase database import
+5. Busiest-hour analysis
 
----
+A successful execution ends with:
 
-## 9. Dataset Validation
-
-The following output files have been checked:
-
-| Dataset | Records | Missing Values |
-|---|---:|---:|
-| Cleaned availability observations | 3,555 | 0 |
-| Hourly average occupancy | 19 | 0 |
-| Prepared model dataset | 18 | 0 |
-
-The hourly dataset contains 19 observed hours and does not cover all 24 hours of the day.
-
-The prepared model dataset contains 18 records. It requires more observations before reliable model training can be carried out.
-
----
-
-## 10. Target Variable
-
-The proposed target variable for overall charging occupancy prediction is:
-
-`overall_occupancy`
-
-It represents the percentage of occupied charging capacity.
-
-For individual station-level predictions, `occupancy_percentage` may be considered as an alternative target variable.
-
-The final forecasting dataset and target preparation will be reviewed before model development.
+```text
+PIPELINE COMPLETED SUCCESSFULLY
+```
 
 ---
 
-## 11. Python Scripts and Their Purpose
-
-| Python File | Purpose |
-|---|---|
-| `ocm_collector.py` | Collects charging station information from OpenChargeMap |
-| `tomtom_collector.py` | Collects charging station availability from TomTom |
-| `data_cleaner.py` | Cleans and validates collected data |
-| `database_import.py` | Imports cleaned records into Supabase |
-| `busiest_hour.py` | Analyses hourly occupancy and identifies the busiest observed hour |
-| `extract_model_data.py` | Extracts and prepares time-based data for forecasting |
-| `forecast_model.py` | Contains forecasting-related model development code |
-
----
-
-## 12. My Contributions
+## 11. My Project Contributions
 
 My involvement in the project includes:
 
-- Setting up and managing the GitHub repository.
-- Working with GitHub Codespaces.
-- Registering for the TomTom and OpenChargeMap APIs.
-- Configuring API keys and environment variables.
+- Setting up and managing the GitHub repository and Codespaces.
+- Registering and configuring the TomTom and OpenChargeMap APIs.
+- Managing API keys and environment variables.
 - Running and monitoring automated collection workflows.
 - Testing the Supabase database connection.
-- Running data collection and data cleaning scripts.
-- Checking CSV files and their contents.
-- Verifying missing values and dataset structure.
-- Reviewing timestamp conversion into Dublin local time.
-- Understanding occupancy percentage calculations.
-- Reviewing hourly aggregation and CSV export.
-- Checking the generated datasets.
-- Learning and practising Python and Pandas operations.
+- Executing and reviewing Python data collection and cleaning scripts.
+- Checking CSV files, dataset structure and missing values.
+- Reviewing Dublin time-zone conversion and occupancy calculations.
+- Verifying hourly aggregation and generated outputs.
+- Practising Python and Pandas operations.
 - Reviewing individual code sections to understand their purpose.
 
-The individual Python files also contain annotations identifying AI assistance, script purposes and the sections reviewed or worked on.
+The Python files also contain annotations identifying script purposes, AI assistance and the sections reviewed or worked on.
 
 ---
 
-## 13. AI Assistance and Transparency
+## 12. AI Assistance and Transparency
 
-AI tools were used as development support throughout the project.
+AI tools were used as development support for:
 
-AI assistance included:
-
-- Structuring and developing parts of the Python scripts.
+- Understanding Python and Pandas.
 - Supporting API integration.
-- Helping with database connectivity and SQL queries.
-- Identifying and fixing coding errors.
-- Assisting with data cleaning and transformation.
+- Developing and reviewing code sections.
+- Debugging errors.
+- Database connectivity and SQL.
+- Data cleaning and transformation.
 
-- Explaining Python, Pandas and SQL concepts.
-- Supporting debugging and output verification.
-
-The code is being reviewed and tested to improve my understanding of the implementation.
-
-AI assistance is acknowledged in the individual Python files. My aim is to understand the main processes and develop the ability to explain and demonstrate the sections I have worked on.
+The code was reviewed and tested during development. AI assistance is acknowledged in the individual Python files, with attention given to understanding the implementation.
 
 ---
 
-## 14. Current Limitations
+## 13. Current Limitations
 
-The project is still under development.
-
-The current limitations include:
-
-- TomTom and OpenChargeMap records have not yet been confirmed as a combined dataset.
-- More charging availability observations are required.
-- The hourly dataset does not cover every hour of the day.
-- Some hours have observations from only a small number of days.
-- The prepared model dataset currently contains only 18 records.
-- The busiest-hour finding should be treated as an observed result rather than a confirmed daily pattern.
-- The complete end-to-end pipeline has not yet been independently verified.
+- OCM and TomTom station records have not yet been fully matched.
+- More historical availability observations are required.
+- The current busiest-hour result has limited observation coverage.
+- API responses may not represent every charging station in Dublin.
+- Predictive modelling has not yet been completed.
 
 ---
 
-## 15. Future Work
+## 14. Future Development
 
-The next stage of development will focus on:
+The next stage will focus on the two core objectives.
 
-1. Matching and combining TomTom and OpenChargeMap station records.
-2. Increasing the volume of collected observations.
-3. Improving data coverage across different hours and days.
-4. Preparing a larger time-series dataset.
-5. Developing a five-hour occupancy forecasting model.
-6. Comparing suitable machine learning algorithms.
-7. Evaluating model performance using appropriate metrics.
-8. Improving the reliability of busiest-hour analysis.
+### Objective 1: Five-Hour Occupancy Prediction
+
+- Prepare a larger historical time-series dataset.
+- Engineer suitable time-based and historical features.
+- Develop and compare machine learning models.
+- Evaluate prediction performance using appropriate metrics.
+
+### Objective 2: Busiest-Hour Identification
+
+- Collect observations across more days and stations.
+- Improve hourly occupancy aggregation.
+- Identify the busiest hour using stronger historical evidence.
 
 ---
 
-## 16. Conclusion
+## 15. Conclusion
 
-The project has established an initial foundation for collecting, storing, cleaning and analysing EV charging station data in Dublin.
+The project has established a working data pipeline for collecting, cleaning, storing and analysing EV charging availability information in Dublin.
 
-The collection workflows, database connection, data cleaning process and hourly occupancy transformations have been implemented and individually tested.
+The current implementation demonstrates API integration, Python-based data processing, Supabase database storage and historical hourly occupancy analysis.
 
-The current work provides a foundation for combining the two data sources and developing machine learning models in the next stage of the project.
+This provides the foundation for developing five-hour occupancy prediction and more reliable busiest-hour identification in the next stage.
 
+---
+
+## Repository
+
+[EV Charging Time Intelligence – GitHub](https://github.com/das121krishna-web/EV-Charging-Time-Intelligence-Ireland)
