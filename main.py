@@ -1,3 +1,6 @@
+# My work: Created station variables, displayed station information
+# and calculated total chargers and occupancy percentage.
+
 
 print("EV Charging Time Intelligence System")
 print("Project: Ireland")
